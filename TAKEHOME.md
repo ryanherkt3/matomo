@@ -19,7 +19,7 @@ None; however I decided to use JavaScript's native `fetch` method to get the dat
 * To make each metric easy for a user to see, I added a light gray background and an appropriate icon for each metric, with the background opacity increasing and the mouse cursor changing to a pointer cursor when hovering over a specific metric.
 
 ## Setup or configuration requirements
-No extra dependencies or packages need to be installed. However, to get this plugin working on your local instance, follow the instructions below.
+No extra dependencies or packages need to be installed. However, to get this plugin working on your local instance, follow the instructions below:
 
 Follow the `ddev` setup instructions at `.ddev\README.md`.
 
@@ -34,6 +34,8 @@ ddev matomo:console plugin:activate VisitorGenerator
 ddev matomo:console visitorgenerator:generate-visits
 ```
 **Note:** the first command is only required if the plugin is not activated; the second command requires 1 (the site ID) to be entered into the console later.
+
+**Important:** the way the plugin is currently coded requires the `anonymous` user to have `View` access to the site for the data from the API response(s) to be returned; otherwise, no visitor data will be returned, even when logged in as a `superuser`.
 
 If editing this plugin, run the following command to build Vue modules for it in real time:
 ```bash
